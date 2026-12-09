@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.env
+.venv/
+venv/
+ENV/
+*.egg-info/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+build/
+.npm/
+
+# Storage
+storage/uploads/*
+storage/extracted/*
+storage/reports/*
+backend/storage/uploads/*
+backend/storage/extracted/*
+backend/storage/reports/*
+!**/storage/uploads/.gitkeep
+!**/storage/extracted/.gitkeep
+!**/storage/reports/.gitkeep
+pgdata/
+
+# OS
+.DS_Store
+Thumbs.db

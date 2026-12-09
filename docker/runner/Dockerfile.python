@@ -1,0 +1,23 @@
+FROM python:3.11-slim
+
+# Install security updates and common test tools
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install common testing utilities
+RUN pip install --no-cache-dir \
+    pytest>=8.0.0 \
+    pytest-json-report \
+    coverage
+
+# Create non-root runner user
+RUN useradd -m -u 1001 tester && \
+    mkdir -p /workspace && \
+    chown -R tester:tester /workspace
+
+USER tester
+WORKDIR /workspace
+
+CMD ["pytest", "--junitxml=/workspace/junit.xml"]

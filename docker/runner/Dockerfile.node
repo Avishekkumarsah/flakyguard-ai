@@ -1,0 +1,20 @@
+FROM node:20-slim
+
+# Install git and essential tools
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install global runners for quick fallback
+RUN npm install -g jest vitest
+
+# Create non-root runner user
+RUN useradd -m -u 1001 tester && \
+    mkdir -p /workspace && \
+    chown -R tester:tester /workspace
+
+USER tester
+WORKDIR /workspace
+
+CMD ["npm", "test"]
